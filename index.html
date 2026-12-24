@@ -50,9 +50,15 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-const CAT_SRC = "https://i.ibb.co/xKN21jT3/file-0000000043949210943c799ed9be7ae9.png";
+ const CAT_SRC = "https://i.ibb.co/xKN21jT3/file-0000000043949210943c799ed9be7ae9.png";
 const catImg = new Image();
+catImg.crossOrigin = "anonymous";
+catImg.onload = () => requestAnimationFrame(animate);
+catImg.onerror = () => {
+  console.error("Не удалось загрузить картинку по ссылке");
+};
 catImg.src = CAT_SRC;
+
 
 let audioCtx = null;
 function initAudio() {
